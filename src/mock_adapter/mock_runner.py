@@ -28,5 +28,9 @@ class MockCalculatorRunner(adapter_base.ExternalRunner):
         stdout = stderr = sp.PIPE
 
         if dry_run:
+            # shlex uses POSIX quoting, which quotes the backslashes in a Windows
+            # interpreter path; list2cmdline follows the native quoting rules.
+            if sys.platform == "win32":
+                return sp.list2cmdline(command)
             return shlex.join(command)
         return sp.run(command, stdout=stdout, stderr=stderr)
