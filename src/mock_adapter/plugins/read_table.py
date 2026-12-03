@@ -8,4 +8,6 @@ def table_from_file(filename, /, x=None, rename=True):
         columns = f.readline().strip().split(",")
         units = f.readline().strip().split(",")
 
-    return ubermagtable.Table(data=data, units=dict(zip(columns, units)), x=x)
+    return ubermagtable.Table(
+        data=data, units=dict(zip(columns, units, strict=True)), x=x
+    )

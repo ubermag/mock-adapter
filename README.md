@@ -34,7 +34,7 @@
 - a mock_calculator that is use as calculator in the mock_adapter reference implementation
 
 
-It is available on Windows, MacOS, and Linux. It requires Python 3.9+.
+It is available on Windows, MacOS, and Linux. It requires Python 3.11+.
 
 ## Documentation
 
