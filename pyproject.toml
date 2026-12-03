@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -39,17 +39,6 @@ dependencies = [
     "micromagneticdata",
     "micromagneticmodel>=0.64.0",
     "ubermagtable",
-]
-
-[project.optional-dependencies]
-dev = [
-    "build",
-    "invoke",
-    "nbval",
-    "pre-commit",
-    "pytest-cov",
-    "twine",
-    "tomli; python_version < '3.11'",
 ]
 
 [project.urls]
@@ -121,3 +110,42 @@ about = """
 - a mock_calculator that is use as calculator in the mock_adapter reference implementation
 
 """
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+
+[tool.pixi.pypi-dependencies]
+mock-adapter = { path = ".", editable = true }
+ubermagutil = { git = "https://github.com/ubermag/ubermagutil.git" }
+ubermagtable = { git = "https://github.com/ubermag/ubermagtable.git" }
+discretisedfield = { git = "https://github.com/ubermag/discretisedfield.git" }
+micromagneticmodel = { git = "https://github.com/ubermag/micromagneticmodel.git" }
+micromagneticdata = { git = "https://github.com/ubermag/micromagneticdata.git" }
+micromagnetictests = { git = "https://github.com/ubermag/micromagnetictests.git" }
+
+[tool.pixi.feature.py39.dependencies]
+python = "3.9.*"
+
+[tool.pixi.feature.py39.activation.env]
+# Overwrite PYTEST_ADDOPTS so warnings are not turned into errors on Python 3.9.
+PYTEST_ADDOPTS = "--color=yes -W default"
+
+[tool.pixi.feature.py314.dependencies]
+python = "3.14.*"
+
+[tool.pixi.feature.dev.dependencies]
+nbval = "*"
+pytest-cov = "*"
+pre-commit = "*"
+
+[tool.pixi.environments]
+default = ["py314", "dev"]
+py39 = ["py39", "dev"]
+
+[tool.pixi.tasks]
+test = { depends-on = ["test-unit", "test-docs", "test-ipynb"] }
+test-unit = 'python -c "import sys, mock_adapter; sys.exit(mock_adapter.test())"'
+test-coverage = "pytest -v --cov src/mock_adapter --cov-report xml"
+test-docs = "pytest -v --doctest-modules --ignore src/mock_adapter/tests src/mock_adapter"
+test-ipynb = "pytest -v --nbval --nbval-sanitize-with nbval.cfg docs"

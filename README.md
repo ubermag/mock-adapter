@@ -11,13 +11,12 @@
 
 | Description | Badge |
 | --- | --- |
-| Tests | [![Build status](https://github.com/ubermag/mock-adapter/workflows/workflow/badge.svg)](https://github.com/ubermag/mock-adapter/actions?query=workflow%3Aworkflow) |
-|       | [![conda](https://github.com/ubermag/mock-adapter/workflows/conda/badge.svg)](https://github.com/ubermag/mock-adapter/actions?query=workflow%3Aconda) |
-| Linting | [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/ubermag/mock-adapter/master.svg)](https://results.pre-commit.ci/latest/github/ubermag/mock-adapter/master) |
+| Tests | [![tests](https://github.com/ubermag/mock-adapter/actions/workflows/test.yml/badge.svg)](https://github.com/ubermag/mock-adapter/actions/workflows/test.yml) |
+| Linting | [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/ubermag/mock-adapter/main.svg)](https://results.pre-commit.ci/latest/github/ubermag/mock-adapter/main) |
 |         | [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black) |
 | Releases | [![PyPI version](https://badge.fury.io/py/mock-adapter.svg)](https://badge.fury.io/py/mock-adapter) |
 |          | [![Anaconda-Server Badge](https://anaconda.org/conda-forge/mock-adapter/badges/version.svg)](https://anaconda.org/conda-forge/mock-adapter) |
-| Coverage | [![codecov](https://codecov.io/gh/ubermag/mock-adapter/branch/master/graph/badge.svg?token=hcK4fofmrL)](https://codecov.io/gh/ubermag/mock-adapter) |
+| Coverage | [![codecov](https://codecov.io/gh/ubermag/mock-adapter/branch/main/graph/badge.svg?token=hcK4fofmrL)](https://codecov.io/gh/ubermag/mock-adapter) |
 | Documentation | [![Documentation](https://img.shields.io/badge/Docs-ubermag.github.io-blue)](https://ubermag.github.io/documentation/mock-adapter.html) |
 | YouTube | [![YouTube](https://img.shields.io/badge/YouTube-ubermag-blue)](https://www.youtube.com/channel/UC7MSqVQSMFV42R1jAYmKGLg) |
 | Binder | [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ubermag/mock-adapter/latest?urlpath=lab/tree/docs) |
@@ -35,7 +34,7 @@
 - a mock_calculator that is use as calculator in the mock_adapter reference implementation
 
 
-It is available on Windows, MacOS, and Linux. It requires Python 3.8+.
+It is available on Windows, MacOS, and Linux. It requires Python 3.9+.
 
 ## Documentation
 
