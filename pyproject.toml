@@ -134,6 +134,7 @@ python = "3.14.*"
 nbval = "*"
 pytest-cov = "*"
 pre-commit = "*"
+jupyterlab = "*"
 
 [tool.pixi.environments]
 default = ["py314", "dev"]
@@ -141,7 +142,7 @@ oldest = ["oldest", "dev"]
 
 [tool.pixi.tasks]
 test = { depends-on = ["test-unit", "test-docs", "test-ipynb"] }
-test-unit = 'python -c "import sys, mock_adapter; sys.exit(mock_adapter.test())"'
-test-coverage = "pytest -v --cov src/mock_adapter --cov-report xml"
-test-docs = "pytest -v --doctest-modules --ignore src/mock_adapter/tests src/mock_adapter"
+test-unit = { cmd = 'python -c "import sys, mock_adapter; sys.exit(mock_adapter.test())"', env = { MPLBACKEND = "Agg" } }
+test-coverage = { cmd = "pytest -v --cov src/mock_adapter --cov-report xml", env = { MPLBACKEND = "Agg" } }
+test-docs = { cmd = "pytest -v --doctest-modules --ignore src/mock_adapter/tests src/mock_adapter", env = { MPLBACKEND = "Agg" } }
 test-ipynb = "pytest -v --nbval --nbval-sanitize-with nbval.cfg docs"
